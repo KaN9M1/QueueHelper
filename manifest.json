@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "学生验证排队助手",
+  "version": "2.0.2",
+  "description": "手动启动，仅在指定机器人明确回复队列已满时重试。",
+  "permissions": [
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://one.google.com/*",
+    "https://web.telegram.org/*"
+  ],
+  "action": {
+    "default_title": "打开排队助手侧边栏"
+  },
+  "background": {
+    "service_worker": "open.js"
+  },
+  "minimum_chrome_version": "116",
+  "side_panel": {
+    "default_path": "panel.html"
+  }
+}

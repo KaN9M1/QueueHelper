@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学生验证排队助手使用说明 · v2.0.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#16323d;font:16px/1.75 "Microsoft YaHei",sans-serif}main{max-width:850px;margin:30px auto;background:white;padding:clamp(18px,5vw,54px);border-radius:18px}header{border-top:5px solid #08695f;padding-top:19px}small,a,h2{color:#08695f}a{overflow-wrap:anywhere}h1{font-size:clamp(24px,5vw,32px);line-height:1.35;margin:6px 0 15px}h2{font-size:21px;margin:30px 0 8px}p{margin:8px 0}aside{background:#fff5df;color:#694315;padding:14px 17px;border-radius:10px}ol{padding-left:1.6em}li{margin:7px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 12px;border-bottom:1px solid #dce6e5;text-align:left;vertical-align:top}th{background:#e6f3f0}td:first-child{width:32%;font-weight:bold}code{background:#edf3f4;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}dt{font-weight:bold;margin-top:12px}dd{margin:2px 0}footer{border-top:1px solid #dce6e5;margin-top:26px;padding-top:12px;color:#496069;font-size:14px}
+@media print{body{background:white;font-size:11pt}main{margin:0;padding:0}h2,dt{break-after:avoid}tr,aside,li{break-inside:avoid}table{font-size:10.5pt}}
+</style></head><body><main>
+<header><small>Chrome 侧边栏扩展　/　v2.0.2</small><h1>学生验证排队助手使用说明</h1></header>
+<p>第一次使用，先点「只检查，不发送」。如果机器人已经显示「排队中」，直接点「跟踪已有任务 · 过期自动重提」。</p>
+<aside><b>启动前请确认收费和收件人。</b> 助手会把含验证编号和返回地址的 SheerID 链接发送给第三方 Telegram 机器人 <b>@sheeridvn_bot</b>。两种运行模式都会自动点击「继续验证」，不核对套餐、费用或运行状态。机器人改价后也可能扣费。助手不会充值。只想查看状态时，请使用「只检查，不发送」。</aside>
+<h2>1　安装或更新</h2>
+<ol><li>使用 Chrome 116 或更高版本。解压 QueueHelper.zip，将 QueueHelper 文件夹放在固定位置。保留整个文件夹。</li>
+<li>在地址栏输入 <code>chrome://extensions/</code>，开启「开发者模式」，点击「加载已解压的扩展程序」，选择直接包含 <code>manifest.json</code> 的 QueueHelper 文件夹。</li>
+<li>点击工具栏中的扩展程序图标，选择「学生验证排队助手」。侧边栏顶部应显示 v2.0.2。常用时可将它固定到工具栏。</li></ol>
+<p><b>更新旧版</b>　先停止助手，用新版文件覆盖原安装目录，在扩展管理页点击该扩展的重新加载按钮，再打开侧边栏核对版本。不要同时启用两个副本。</p>
+<h2>2　准备两个页面</h2>
+<p>在同一个 Chrome 窗口中，各保留一个下列标签页。确认 Google 和 Telegram 都已登录。</p>
+<ol><li><a href="https://one.google.com/ai-student">Google One 学生优惠页</a>　核对登录账号。助手只读取第二项，套餐代码为 <code>g1.play.2tb.ai.student:monthly-transit</code>。无需安装 Link Finder。</li>
+<li><a href="https://web.telegram.org/k/#@sheeridvn_bot">Telegram Web K · SheerID VN</a>　核对地址中的 <code>/k/#@sheeridvn_bot</code>，清空或另存输入框里的草稿。助手会尝试自动滚动到最新消息。</li></ol>
+<p>运行时保持侧边栏打开、电脑唤醒。可以在这两个标签页间切换。不要切换 Telegram 对话或手动发送消息，以免助手把回复关联到错误的请求。</p>
+<h2>3　按最新一条消息选择按钮</h2>
+<table><thead><tr><th>侧边栏按钮</th><th>适用场景和操作结果</th></tr></thead><tbody>
+<tr><td>只检查，不发送</td><td>检查当前聊天状态，必要时刷新 Google One 核对链接。不会发送消息或点击确认。检测到已有任务时，可能只报告当前状态。</td></tr>
+<tr><td>开始提交并自动确认</td><td>适用于最近一次提交遇到满队提示，或有待确认卡片。助手按回复安排重试。最近一条是自己发出的链接时，先等回复。</td></tr>
+<tr><td>跟踪已有任务 · 过期自动重提</td><td>适用于已入队、正在处理或后台检查的任务。会自动确认并在链接过期后重新提交。请保留 Google One 页面。</td></tr>
+<tr><td>停止</td><td>停止后续操作，不撤回已发出的消息，也不取消机器人里的任务。关闭侧边栏也会中断运行。重新打开后需手动选择运行模式。</td></tr>
+</tbody></table>
+<p><b>首次使用没有排队记录时</b>，v2.0.2 需要可识别的机器人消息才能接手。如果聊天为空或最后一条只有欢迎菜单，请先核对机器人的规则和费用。助手不会从空白对话自动发起第一笔请求。</p>
+<h2>4　看懂当前状态和运行记录</h2>
+<table><thead><tr><th>机器人回复</th><th>助手接下来会做什么</th></tr></thead><tbody>
+<tr><td>队列已满</td><td>按明确提示的时长等待。例如，收到「约 35 秒后再试」就按 35 秒计时，收到「约 5 分钟」就按 5 分钟计时。通常提前 4.5 秒刷新优惠页，到时提交。没有明确时长时等待新提示。</td></tr>
+<tr><td>继续验证</td><td>在运行模式下自动点击最新回复里的「继续验证」一次，再等结果。点完仍提示满队时，按新提示重试。</td></tr>
+<tr><td>Bot 已收到 SheerID 链接</td><td>仅有收件提示时等待后续状态。此时不能断定已排上队。</td></tr>
+<tr><td>排队中（#93）</td><td>已入队，停止提交链接。侧边栏显示可识别的排名和任务编号。有可用按钮时，每 5 分钟点击一次「刷新排队」。#93 是当前排名。</td></tr>
+<tr><td>正在处理／后台检查中</td><td>停止刷新排队和提交链接，继续读取机器人新回复。无需手动重启。</td></tr>
+<tr><td>验证链接已过期</td><td>重新刷新 Google One，读取第二项链接并恢复提交。若不希望重提，请提前点击「停止」。</td></tr>
+<tr><td>验证成功、失败或任务结束</td><td>检查 Telegram 中的最终结果。助手不会替你开通 Google One 订阅，入队也不代表验证成功。</td></tr>
+</tbody></table>
+<p>侧边栏「运行记录」按时间倒序显示。满队后的<b>提交间隔</b>由机器人提示决定，入队后的<b>排名刷新间隔</b>固定为 5 分钟。页面加载、后台限速和电脑休眠都可能让实际时间推迟。</p>
+<h2>5　常见问题</h2>
+<dl><dt>提示找不到标签页或机器人地址不匹配</dt><dd>使用第 2 节的链接重新打开页面。检查两个标签页是否位于同一窗口、是否重复打开，以及 Telegram 是否使用 Web K。</dd>
+<dt>提示第二项不匹配或找不到完整链接</dt><dd>确认 Google One 登录账号及学生优惠页是否加载完成。套餐顺序改变时，助手会停止以免误发。请勿将其他套餐链接当成第二项提交。</dd>
+<dt>一直显示「重新定位消息区」或「自动滚动」</dt><dd>先等助手自行恢复。若持续不变，打开 Telegram 标签页，查看最新消息。需要刷新网页时，先停止助手，待聊天加载后按最新状态重新选择模式。</dd>
+<dt>显示「等待回复」，但很久没有变化</dt><dd>查看机器人是否回复，以及聊天输入框中是否有未发出的草稿。若链接已经发出，请勿重复发送。若显示「正在处理」或「后台检查中」，保持侧边栏打开即可。</dd>
+<dt>需要反馈故障</dt><dd>记录版本号、发生时间、最近几条运行记录和机器人状态。截图前遮住完整验证链接、账号、验证编号及其他聊天内容。</dd></dl>
+<footer>本说明对应 v2.0.2。可在浏览器中按 Ctrl + P 打印或保存为 PDF。</footer>
+</main></body></html>
